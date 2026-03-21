@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Pollos Hermanos · Restaurant Experience</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark pollo-navbar sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand pollo-brand" href="#">
+                <i class="fas fa-drumstick-bite me-2"></i>Los Pollos Hermanos
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#polloNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="polloNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link pollo-nav-link" href="#"><i class="fas fa-home me-1"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link pollo-nav-link" href="#about"><i class="fas fa-info-circle me-1"></i>About</a></li>
+                    <li class="nav-item"><a class="nav-link pollo-nav-link" href="#services"><i class="fas fa-utensils me-1"></i>Services</a></li>
+                    <li class="nav-item"><a class="nav-link pollo-nav-link" href="#order"><i class="fas fa-envelope me-1"></i>Order</a></li>
+                </ul>
+                <button class="btn theme-toggle-btn ms-lg-3" id="themeToggle">
+                    <i class="fas fa-moon me-2"></i>Dark Mode
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CAROUSEL -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://media.nbclosangeles.com/2019/09/pollos-hermanos-breakingbad-popup-9.jpg?quality=85&strip=all&fit=3264%2C2448" class="d-block w-100" alt="Los Pollos Hermanos Restaurant">
+                <div class="carousel-caption">
+                    <h3>Welcome to Los Pollos Hermanos</h3>
+                    <p>Family Owned &amp; Operated Since 1975</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" class="d-block w-100" alt="Delicious Fried Chicken">
+                <div class="carousel-caption">
+                    <h3>Made with Love</h3>
+                    <p>Secret Family Recipe Since 1975</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://platform.ny.eater.com/wp-content/uploads/sites/6/chorus/uploads/chorus_asset/file/8239763/pollos.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=750" class="d-block w-100" alt="Restaurant Interior">
+                <div class="carousel-caption">
+                    <h3>Warm &amp; Friendly Atmosphere</h3>
+                    <p>Come Join Our Family</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- ABOUT US -->
+    <div class="container mt-5" id="about">
+        <div class="about-section">
+            <div class="row align-items-center g-4">
+                <div class="col-md-6">
+                    <h2><i class="fas fa-store me-2"></i>About Us</h2>
+                    <p class="lead">Welcome to Los Pollos Hermanos, where every meal is a celebration of flavor and family tradition.</p>
+                    <p>Founded in 1975 by the Schrader family, we've been serving the best chicken in America with branches across the country. Our secret recipe, passed down through generations, combines the finest ingredients with authentic cooking techniques to create an unforgettable dining experience.</p>
+                    <p>We believe in more than just great food – we're committed to quality service, community involvement, and creating a warm, welcoming atmosphere for every guest who walks through our doors.</p>
+                    <button class="btn pollo-btn"><i class="fas fa-arrow-right me-2"></i>Learn More</button>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://i.redd.it/ln7sttu8f02a1.jpg" class="img-fluid rounded shadow w-100" alt="Los Pollos Hermanos Restaurant">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OUR SERVICES -->
+    <div class="container mt-5 text-center" id="services">
+        <h3 class="section-title">Our Services</h3>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="service-card">
+                    <img src="https://static01.nyt.com/images/2024/01/10/multimedia/10Korean-Fried-Chicken-lfcg/10Korean-Fried-Chicken-lfcg-jumbo.jpg" class="service-card-img" alt="Dine In">
+                    <div class="service-card-body">
+                        <h5 class="service-card-title"><i class="fas fa-utensils me-2"></i>Dine-In Experience</h5>
+                        <p>Enjoy our signature chicken in a warm, family-friendly environment. Our attentive staff ensures you have a memorable dining experience every time.</p>
+                        <a href="#" class="btn pollo-btn">View Menu</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" class="service-card-img" alt="Fast Service">
+                    <div class="service-card-body">
+                        <h5 class="service-card-title"><i class="fas fa-truck me-2"></i>Fast &amp; Fresh</h5>
+                        <p>We serve the best chicken in the fastest time possible. Order online for pickup or delivery and get our famous chicken delivered to your doorstep.</p>
+                        <a href="#" class="btn pollo-btn">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISIT US TODAY -->
+    <div class="container mt-5">
+        <div class="visit-section text-center">
+            <h2 class="visit-title">Visit Us Today!</h2>
+            <p class="lead mt-2">Find the Los Pollos Hermanos location nearest you and experience the best chicken in America.</p>
+            <div class="row mt-4 g-3">
+                <div class="col-md-4">
+                    <div class="visit-info-box">
+                        <i class="fas fa-map-marker-alt fa-2x mb-3"></i>
+                        <h5>Albuquerque</h5>
+                        <p class="mb-0">123 Central Ave</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="visit-info-box">
+                        <i class="fas fa-clock fa-2x mb-3"></i>
+                        <h5>Hours</h5>
+                        <p class="mb-0">Mon-Sun: 10am - 10pm</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="visit-info-box">
+                        <i class="fas fa-phone fa-2x mb-3"></i>
+                        <h5>Contact</h5>
+                        <p class="mb-0">(505) 555-0123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="section-divider container my-5">
+        <div class="divider-line"></div>
+        <span class="divider-icon"><i class="fas fa-drumstick-bite"></i></span>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="container mb-5">
+        <!-- Time Widget -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <div class="time-widget" id="welcomeMessage">
+                    <i class="fas fa-clock me-2"></i>
+                    <span id="currentTime"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-lg-4">
+                <!-- Weather -->
+                <div class="pollo-card" id="weather">
+                    <div class="card-header-pollo">
+                        <i class="fas fa-cloud-sun me-2"></i>POLLO WEATHER
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">OpenWeather API Key:</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control pollo-input mb-0" id="apiKey" placeholder="Enter your API key">
+                                <button class="btn pollo-btn pollo-btn-small" onclick="PolloWeather.saveApiKey()"><i class="fas fa-save"></i></button>
+                            </div>
+                            <small class="text-muted">Get free key at openweathermap.org</small>
+                        </div>
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control pollo-input mb-0" id="cityInput" placeholder="Enter city" value="Albuquerque">
+                                <button class="btn pollo-btn pollo-btn-small" onclick="PolloWeather.getWeather()"><i class="fas fa-search"></i></button>
+                            </div>
+                        </div>
+                        <div id="weatherDisplay">
+                            <div class="weather-widget text-center">
+                                <div class="row align-items-center">
+                                    <div class="col-4"><i class="fas fa-cloud-sun weather-icon" id="weatherIcon"></i></div>
+                                    <div class="col-8">
+                                        <div class="weather-temp" id="temperature">--°C</div>
+                                        <div id="weatherDesc">Loading weather...</div>
+                                    </div>
+                                </div>
+                                <hr class="bg-white">
+                                <div class="row">
+                                    <div class="col-6"><i class="fas fa-tint"></i> <span id="humidity">--%</span></div>
+                                    <div class="col-6"><i class="fas fa-wind"></i> <span id="windSpeed">-- m/s</span></div>
+                                </div>
+                                <div class="mt-2 small" id="travelAdvice">⏳ Checking chicken weather...</div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <button class="btn pollo-btn pollo-btn-small" onclick="PolloWeather.getWeatherForCity('Albuquerque')">🌶️ ABQ</button>
+                            <button class="btn pollo-btn pollo-btn-small" onclick="PolloWeather.getWeatherForCity('Santa Fe')">🏜️ Santa Fe</button>
+                            <button class="btn pollo-btn pollo-btn-small" onclick="PolloWeather.getWeatherForCity('Las Cruces')">🌵 Las Cruces</button>
+                            <button class="btn pollo-btn pollo-btn-small" onclick="PolloWeather.getWeatherForCity('Phoenix')">☀️ Phoenix</button>
+                            <button class="btn pollo-btn pollo-btn-small" onclick="PolloWeather.getWeatherForCity('Tucson')">🌵 Tucson</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences -->
+                <div class="pollo-card">
+                    <div class="card-header-pollo"><i class="fas fa-palette me-2"></i>YOUR PREFERENCES</div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Theme:</label>
+                            <select class="form-select pollo-select" id="themeSelect">
+                                <option value="light">Light Mode</option>
+                                <option value="dark">Dark Mode</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Language:</label>
+                            <select class="form-select pollo-select" id="languageSelect">
+                                <option value="en">🇺🇸 English</option>
+                                <option value="es">🇪🇸 Español</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Favorite Location:</label>
+                            <select class="form-select pollo-select" id="favLocationSelect">
+                                <option value="Albuquerque">Albuquerque (HQ)</option>
+                                <option value="Santa Fe">Santa Fe</option>
+                                <option value="Las Cruces">Las Cruces</option>
+                                <option value="Phoenix">Phoenix</option>
+                                <option value="Tucson">Tucson</option>
+                            </select>
+                        </div>
+                        <button class="btn pollo-btn w-100" onclick="PolloPreferences.savePreferences()">
+                            <i class="fas fa-save me-2"></i>SAVE PREFERENCES
+                        </button>
+                        <div class="mt-3 text-center" id="savedMessage" style="display:none;">
+                            <small class="text-success"><i class="fas fa-check-circle"></i> Preferences saved!</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Offer -->
+                <div class="pollo-card">
+                    <div class="card-header-pollo"><i class="fas fa-gift me-2"></i>TODAY'S SPECIAL</div>
+                    <div class="card-body text-center">
+                        <div class="offer-icon"><i class="fas fa-drumstick-bite"></i></div>
+                        <h4 class="mt-2">Family Bucket Deal</h4>
+                        <p class="text-muted">12 pieces + 4 sides + 2L soda</p>
+                        <h3 class="pollo-price">$24.99</h3>
+                        <button class="btn pollo-btn mt-2" onclick="PolloModal.show('Family Bucket added to cart!')">
+                            <i class="fas fa-cart-plus me-2"></i>ORDER NOW
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Column -->
+            <div class="col-lg-5">
+                <div class="pollo-card" id="locations">
+                    <div class="card-header-pollo"><i class="fas fa-map-marker-alt me-2"></i>FIND A LOS POLLOS NEAR YOU</div>
+                    <div class="card-body">
+                        <div id="restaurant-map" class="map-container"></div>
+                        <div class="mt-3 selected-location" id="selectedLocation">
+                            <strong>Current Selection:</strong> Los Pollos Hermanos - Albuquerque HQ
+                        </div>
+                        <div class="mt-3 d-flex gap-2">
+                            <button class="btn pollo-btn pollo-btn-small flex-grow-1" onclick="PolloMap.useMyLocation()">
+                                <i class="fas fa-crosshairs me-2"></i>My Location
+                            </button>
+                            <button class="btn pollo-btn pollo-btn-small flex-grow-1" onclick="PolloMap.resetToHQ()">
+                                <i class="fas fa-home me-2"></i>Reset to HQ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pollo-card">
+                    <div class="card-header-pollo"><i class="fas fa-store me-2"></i>OUR LOCATIONS</div>
+                    <div class="card-body p-0">
+                        <div class="location-list" id="locationList">
+                            <div class="location-card active" id="loc-abq" onclick="PolloMap.selectLocation(35.0844,-106.6504,'Albuquerque HQ',this)">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><h6 class="mb-1">Albuquerque (HQ)</h6><small>4257 Isleta Blvd SW, Albuquerque, NM</small></div>
+                                    <span class="badge bg-success status-badge">Open Now</span>
+                                </div>
+                            </div>
+                            <div class="location-card" id="loc-sf" onclick="PolloMap.selectLocation(35.6869,-105.9372,'Santa Fe',this)">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><h6 class="mb-1">Santa Fe</h6><small>1090 St Francis Dr, Santa Fe, NM</small></div>
+                                    <span class="badge bg-success status-badge">Open Now</span>
+                                </div>
+                            </div>
+                            <div class="location-card" id="loc-lc" onclick="PolloMap.selectLocation(32.3199,-106.7637,'Las Cruces',this)">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><h6 class="mb-1">Las Cruces</h6><small>2300 E Lohman Ave, Las Cruces, NM</small></div>
+                                    <span class="badge bg-warning status-badge">Closing Soon</span>
+                                </div>
+                            </div>
+                            <div class="location-card" id="loc-phx" onclick="PolloMap.selectLocation(33.4484,-112.0740,'Phoenix',this)">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><h6 class="mb-1">Phoenix</h6><small>3402 N Central Ave, Phoenix, AZ</small></div>
+                                    <span class="badge bg-success status-badge">Open Now</span>
+                                </div>
+                            </div>
+                            <div class="location-card" id="loc-tuc" onclick="PolloMap.selectLocation(32.2226,-110.9747,'Tucson',this)">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><h6 class="mb-1">Tucson</h6><small>4700 E Broadway Blvd, Tucson, AZ</small></div>
+                                    <span class="badge bg-success status-badge">Open Now</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-3">
+                <div class="pollo-card" id="order">
+                    <div class="card-header-pollo"><i class="fas fa-list me-2"></i>MY ORDER LIST</div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <input type="text" class="form-control pollo-input" id="taskInput" placeholder="Add item (e.g., 12pc bucket)">
+                            <button class="btn pollo-btn w-100 mt-2" onclick="PolloOrder.addTask()">
+                                <i class="fas fa-plus-circle me-2"></i>ADD TO ORDER
+                            </button>
+                        </div>
+                        <div class="order-list" id="taskList"></div>
+                        <div class="mt-3 text-center">
+                            <small class="text-muted" id="taskCount">0 items in order</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pollo-card">
+                    <div class="card-header-pollo"><i class="fab fa-github me-2"></i>POLLO DEVELOPER</div>
+                    <div class="card-body text-center">
+                        <img src="https://github.com/github.png?size=100" class="rounded-circle github-avatar mb-3" id="githubAvatar">
+                        <h5 id="githubName">Gustavo Fring</h5>
+                        <p class="text-muted" id="githubUsername">@gustavo_fring</p>
+                        <div class="row text-center mb-3">
+                            <div class="col-4"><strong id="githubRepos">8</strong><br><small>Repos</small></div>
+                            <div class="col-4"><strong id="githubFollowers">1.2k</strong><br><small>Followers</small></div>
+                            <div class="col-4"><strong id="githubFollowing">42</strong><br><small>Following</small></div>
+                        </div>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control pollo-input mb-0" id="githubInput" placeholder="GitHub username" value="octocat">
+                            <button class="btn pollo-btn pollo-btn-small" onclick="PolloGitHub.fetchProfile()"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pollo-card">
+                    <div class="card-header-pollo"><i class="fas fa-phone me-2"></i>CONTACT US</div>
+                    <div class="card-body text-center">
+                        <p class="mb-2"><i class="fas fa-phone-alt me-2"></i> 1-800-POLLO-HMN</p>
+                        <p class="mb-2"><i class="fas fa-envelope me-2"></i> gus@lospollos.com</p>
+                        <p class="mb-3"><i class="fas fa-clock me-2"></i> 10AM - 10PM Daily</p>
+                        <button class="btn pollo-btn pollo-btn-small" onclick="PolloModal.show('Please enter your email:')">
+                            <i class="fas fa-envelope me-2"></i>Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-white py-4 mt-5 pollo-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-store me-2"></i>About Us</h5>
+                    <p>Los Pollos Hermanos is a family-owned chain of fast-food restaurants specializing in the finest chicken dishes, made with love and our secret recipe since 1975.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5><i class="fas fa-link me-2"></i>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white"><i class="fas fa-chevron-right me-2 small"></i>Home</a></li>
+                        <li><a href="#about" class="text-white"><i class="fas fa-chevron-right me-2 small"></i>About Us</a></li>
+                        <li><a href="#services" class="text-white"><i class="fas fa-chevron-right me-2 small"></i>Services</a></li>
+                        <li><a href="#locations" class="text-white"><i class="fas fa-chevron-right me-2 small"></i>Locations</a></li>
+                        <li><a href="#" class="text-white"><i class="fas fa-chevron-right me-2 small"></i>Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5><i class="fas fa-hashtag me-2"></i>Follow Us</h5>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-yelp fa-lg"></i></a>
+                    </div>
+                    <p class="mt-4 small">Subscribe to our newsletter for special offers!</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control form-control-sm" placeholder="Your email">
+                        <button class="btn btn-danger btn-sm" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: #ffb347; opacity: 0.3;">
+            <p class="text-center mb-0">&copy; 2024 Los Pollos Hermanos. All Rights Reserved. | <i class="fas fa-heart text-danger"></i> Family Owned &amp; Operated</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="polloModal" class="pollo-modal">
+        <div class="pollo-modal-content">
+            <i class="fas fa-drumstick-bite modal-icon"></i>
+            <p id="modalMessage" class="mt-3"></p>
+            <button class="btn pollo-btn" onclick="PolloModal.close()">🍗 OK</button>
+        </div>
+    </div>
+
+    <!-- Keyboard Hint -->
+    <div class="keyboard-hint">
+        <kbd>B</kbd> blue · <kbd>R</kbd> reset · <kbd>D</kbd> dark mode · <kbd>W</kbd> weather · <kbd>H</kbd> help
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
