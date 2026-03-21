@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Pollos Hermanos · Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="top-brand">
+        <h1>LOS POLLOS HERMANOS</h1>
+        <div class="slogan">TASTE THE FAMILY · FEEL THE LOVE </div>
+    </div>
+
+    <button id="themeToggle">NIGHT MODE</button>
+
+    <div class="container">
+        <nav class="nav-pollo">
+            <a href="#about" class="nav-link">ABOUT</a>
+            <a href="#multimedia" class="nav-link">GALLERY</a>
+            <a href="#tasks" class="nav-link">TASKS</a>
+            <a href="#contact" class="nav-link">CONTACT</a>
+        </nav>
+
+        <main>
+            <section id="about" class="pollo-section">
+                <h2 class="section-title">ABOUT TUFF BABY</h2>
+                <div class="about-card">
+                    <p>Tuff Baby is the tuffest BN (Baby Nigg@) in the baby hood, all baby opps are scared of bro. But here at Los Pollos Hermanos, even the toughest customers deserve the best chicken in town.</p>
+                    <div class="signature">"Los Pollos Hermanos — where flavor is family."</div>
+                </div>
+            </section>
+
+            <section id="multimedia" class="pollo-section">
+                <h2 class="section-title">TUFF BABY X POLLO</h2>
+                <div class="media-grid">
+                    <figure class="media-figure">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl1D6fdV92F4W73pzJGezQeVUPEBarVIEBeg&s"
+                            alt="Tuff Baby - Los Pollos style" class="pollo-img">
+                        <figcaption>Tuff Baby · regular customer</figcaption>
+                    </figure>
+
+                    <div class="video-wrapper">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/a_bhYzwuWuw"
+                            title="Los Pollos Hermanos commercial vibe" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen class="pollo-video">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tasks" class="pollo-section">
+                <h2 class="section-title">POLLO TASK LIST</h2>
+                <div class="task-container">
+                    <div class="task-input-group">
+                        <input type="text" id="taskInput" placeholder="e.g., fry chicken, prep spices..." class="pollo-input">
+                        <button id="addTask" class="pollo-btn">ADD TASK</button>
+                    </div>
+                    <ul id="taskList" class="task-list"></ul>
+                </div>
+            </section>
+        </main>
+
+        <form id="contactForm" class="pollo-form">
+            <h2 class="form-title">CONTACT · GUS Fring</h2>
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" id="email" placeholder="your@email.com" class="pollo-input" required>
+            <button type="submit" class="pollo-btn submit-btn">SEND MESSAGE</button>
+        </form>
+    </div>
+
+    <footer class="pollo-footer">
+        <p>Created by Master Baiter | LOS POLLOS HERMANOS © 2025 </p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <p id="modalMessage"></p>
+            <button id="closeModal" class="modal-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- Keyboard Hint -->
+    <div class="keyboard-hint">
+        <kbd>B</kbd> = blue background · <kbd>R</kbd> = reset theme
+    </div>
+</body>
+</html>
